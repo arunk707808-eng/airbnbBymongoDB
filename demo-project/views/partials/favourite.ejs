@@ -1,0 +1,30 @@
+<!-- Favourite Partial -->
+<style>
+  .favourite-form {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* input aur button ke beech space */
+  }
+
+  .favourite-form button {
+    background-color: #4ade80; /* green */
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.3s;
+  }
+
+  .favourite-form button:hover {
+    background-color: #16a34a; /* darker green */
+    transform: scale(1.05);
+  }
+</style>
+
+<form action="/favourites" method="POST" class="favourite-form">
+  <input type="hidden" name="id" value="<%= home._id %>" />
+  <button type="submit">Add to Favourite</button>
+</form>

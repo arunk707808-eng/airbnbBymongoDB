@@ -1,0 +1,121 @@
+<%- include('../partials/head') %>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: 0.3s ease;
+      width: 300px;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .card p {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .price-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #e53935;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      color: #444;
+    }
+
+    .rating svg {
+      width: 18px;
+      height: 18px;
+      color: gold;
+      margin-right: 5px;
+    }
+
+    .remove-btn {
+      background: #f28b82;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #d93025;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  <main>
+    <div class="container">
+      <% favouriteHomes.forEach(home => { %>
+        <div class="card">
+          <img src="<%= home.image %>" alt="<%= home.houseName %>">
+          <div class="card-content">
+            <h3><%= home.houseName %></h3>
+            <p><i class="fas fa-map-marker-alt"></i> <%= home.location %></p>
+            <div class="price-rating">
+              <span class="price">Rs <%= home.price %> / night</span>
+              <div class="rating">
+                ⭐ <span><%= home.rating %></span>
+              </div>
+            </div>
+            <form action="/favourites/delete/<%= home._id %>" method="POST">
+              <button class="remove-btn" type="submit">Remove from favourite</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>
+
+  

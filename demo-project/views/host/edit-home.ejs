@@ -1,0 +1,75 @@
+<%- include('../partials/head') %>
+  <style>
+    .container1{
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ff5a5f;
+      box-shadow: 0 0 4px rgba(255, 90, 95, 0.4);
+    }
+
+    .btn {
+      background: #ff5a5f;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #e0484d;
+    }
+  </style>
+</head>
+<body>
+    <%- include('../partials/nav') %>
+    <div class="container1">
+  <div class="container">
+    <h2><%= editing?"Edit":"Register" %> Your Home on AirBnB</h2>
+    <form action="/<%= editing? 'edit-home' : 'addhome' %>" method="post">
+      <input type="hidden" name="id" value="<%=editing?home._id:'' %>" >
+      <input type="text" name="houseName" value="<%=editing?home.houseName: ''%>" placeholder="Enter your House Name" required>
+      <input type="number" name="price"  value="<%=editing?home.price: ''%>" placeholder="Price Per Night">
+      <input type="text"  name="location"  value="<%=editing?home.location: ''%>" placeholder="Location">
+      <input type="number" name="rating"  value="<%=editing?home.rating: ''%>" placeholder="Rating">
+      <input type="text" name="image"  value="<%=editing?home.image: ''%>" placeholder="upload image">
+      <button type="submit"  class="btn"><%= editing?"update":"submit" %></button>
+    </form>
+  </div>
+  </div>
+
+</body>
+</html>

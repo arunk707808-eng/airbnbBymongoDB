@@ -1,0 +1,182 @@
+<%- include('../partials/head') %>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #ef4444;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 16px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    main.container {
+      max-width: 1200px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ef4444;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media(min-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .image-container {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 384px;
+      object-fit: cover;
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .details div {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 16px;
+    }
+
+    .details h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .details p {
+      color: #4b5563;
+      margin: 0;
+    }
+
+    .price p {
+      color: #16a34a;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+    }
+
+    .rating span:first-child {
+      color: #facc15;
+      font-size: 1.25rem;
+    }
+
+    .rating span:last-child {
+      margin-left: 8px;
+      font-size: 1rem;
+    }
+
+    .favourite button {
+      background-color: #4ade80;
+      color: white;
+      font-weight: 600;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .favourite button:hover {
+      background-color: #16a34a;
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+   <%- include('../partials/nav') %>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h2>Details of <%= home.houseName %></h2>
+
+    <div class="grid">
+      <!-- Image -->
+      <div class="image-container">
+        <img src="<%= home.image %>" alt="<%= home.name %>">
+      </div>
+
+      <!-- Details -->
+      <div class="details">
+        <div>
+          <h3>Description</h3>
+          <p><%= home.description %></p>
+        </div>
+
+        <div>
+          <h3>Location</h3>
+          <p><%= home.location %></p>
+        </div>
+
+        <div class="price">
+          <h3>Price</h3>
+          <p>$<%= home.price %> / night</p>
+        </div>
+
+        <div class="rating">
+          <h3>Rating</h3>
+          <div class="rating">
+            <span>★</span>
+            <span><%= home.rating %> / 5</span>
+          </div>
+        </div>
+
+        <div class="favourite">
+          <%- include('../partials/favourite') %>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

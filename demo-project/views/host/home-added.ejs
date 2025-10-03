@@ -1,0 +1,62 @@
+<%-include ('../partials/head')%>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .card h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ef4444; /* red-500 */
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      font-size: 1.125rem;
+      color: #4b5563; /* gray-600 */
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background-color: #ef4444; /* red-500 */
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .card a:hover {
+      background-color: #f87171; /* red-400 */
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+  <main>
+    <div class="card">
+      <h1>Home Registered Successfully</h1>
+      <p>Your home has been added to our listings.</p>
+      <a href="/registeredhome">Return to Home</a>
+    </div>
+  </main>
+</body>
+</html>
